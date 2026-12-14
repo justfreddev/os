@@ -22,3 +22,6 @@ panic = "abort"
 name = "os"
 test = false
 bench = false
+
+[package.metadata.bootimage]
+run-args = ["-serial", "stdio"]

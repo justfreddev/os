@@ -7,3 +7,6 @@ Second session:
 - Learnt about the boot process, kernels and printing to VGA buffer
 - Set up running the kernel
 - Set up writing to the VGA buffer with a safe interface (only 1 unsafe block!!)
+
+Third session:
+- Not following the blog, used Claude and OSDev Wiki to build serial port driver from scratch
