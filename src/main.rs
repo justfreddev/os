@@ -5,11 +5,8 @@
 #![test_runner(os::test_runner)]
 #![reexport_test_harness_main = "test_main"]
 
-mod port;
-mod serial;
-mod vga_buffer;
-
 use core::panic::PanicInfo;
+use os::{ serial_println, println };
 
 #[unsafe(no_mangle)]
 pub extern "C" fn _start() -> ! {
@@ -27,6 +24,7 @@ pub extern "C" fn _start() -> ! {
 #[panic_handler]
 fn panic(info: &PanicInfo) -> ! {
     println!("{}", info);
+    serial_println!("{}", info);
     loop {
     }
 }

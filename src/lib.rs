@@ -16,13 +16,11 @@ const QEMU_EXIT_PORT: u16 = 0xf4; // must match iobase in Cargo.toml
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(u32)]
-#[allow(dead_code)]
 pub enum QemuExitCode {
     Success = 0x10,
     Failed = 0x11,
 }
 
-#[allow(dead_code)]
 pub fn exit_qemu(exit_code: QemuExitCode) {
     unsafe {
         outl(QEMU_EXIT_PORT, exit_code as u32);
@@ -30,11 +28,11 @@ pub fn exit_qemu(exit_code: QemuExitCode) {
 }
 
 pub trait Testable {
-    fn run(&self) -> ();
+    fn run(&self);
 }
 
 impl<T> Testable for T where T: Fn() {
-    fn run(&self) -> () {
+    fn run(&self) {
         serial_print!("{}...\t", core::any::type_name::<T>());
         self();
         serial_println!("[ok]");
