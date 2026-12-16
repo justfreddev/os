@@ -23,3 +23,15 @@ pub unsafe fn outb(port: u16, value: u8) {
         );
     }
 }
+
+#[allow(dead_code)]
+pub unsafe fn outl(port: u16, value: u32) {
+    unsafe {
+        asm!(
+            "out dx, eax",
+            in("dx") port,
+            in("eax") value,
+            options(nomem, nostack, preserves_flags)
+        );
+    }
+}

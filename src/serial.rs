@@ -90,7 +90,7 @@ impl fmt::Write for SerialPort {
 lazy_static! {
     pub static ref SERIAL1: Mutex<SerialPort> = {
         let mut port = unsafe { SerialPort::new(0x3f8) };
-        port.init().unwrap();
+        port.init().expect("failed to initialise serial port");
         Mutex::new(port)
     };
 }
@@ -102,7 +102,7 @@ pub fn _print(args: fmt::Arguments) {
 
 #[macro_export]
 macro_rules! serial_print {
-    ($($arg:tt)*) => ($crate::serial_port::_print(format_args!($($arg)*)));
+    ($($arg:tt)*) => ($crate::serial::_print(format_args!($($arg)*)));
 }
 
 #[macro_export]
