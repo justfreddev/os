@@ -44,3 +44,13 @@ pub fn read_cs() -> u16 {
     }
     cs
 }
+
+pub fn read_cr2() -> u64 {
+    let cr2: u64;
+    unsafe {
+        asm!(
+            "mov {0}, cr2", out(reg) cr2, options(nomem, nostack, preserves_flags)
+        )
+    }
+    cr2
+}

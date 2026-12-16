@@ -14,7 +14,9 @@ pub extern "C" fn _start() -> ! {
     println!("Hello world{}", "!");
 
     os::init();
-    x86_64::instructions::interrupts::int3();
+    unsafe {
+        core::arch::asm!("int3", options(nomem, nostack));
+    }
 
     #[cfg(test)]
     test_main();

@@ -21,3 +21,8 @@ Session 5:
 - Also made the DescriptorTablePointer generic so it can be reused when implementing the Global Descriptor Table
 - Added compiler size checks on the structs so they match the layout the CPU expects to prevent crashing the kernel
 - Learnt that the CPU keeps reading the IDT after it's initially loaded with `lidt` so I made `load` takes `&'static self` so the table lives forever
+
+Session 6:
+- Learnt about traps vs faults after I made the CPU just continue again after a page fault
+- Gave the IDT named fields for the 32 CPU exceptions and then a table for 224 other interrupts
+- Also essentially prepared the code for the next blogpost on double faults
