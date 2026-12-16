@@ -14,3 +14,10 @@ Session 3:
 Session 4:
 - Created a custom testing framework to be able to write unit and integration tests
 - Got to use the previously implemented serial port driver to provide console outputs for the tests and to interact with QEMU
+
+Session 5:
+- Wrote the Interrupt Descriptor Table (IDT) from scratch rather than using the x86_64 crate like the blog does
+- Used the x86_64 crate source code, OSDev Wiki and Claude to understand how it worked
+- Also made the DescriptorTablePointer generic so it can be reused when implementing the Global Descriptor Table
+- Added compiler size checks on the structs so they match the layout the CPU expects to prevent crashing the kernel
+- Learnt that the CPU keeps reading the IDT after it's initially loaded with `lidt` so I made `load` takes `&'static self` so the table lives forever

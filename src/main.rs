@@ -13,6 +13,9 @@ pub extern "C" fn _start() -> ! {
     serial_println!("Hello world but serial! 2 + 2 = {}", 2 + 2);
     println!("Hello world{}", "!");
 
+    os::init();
+    x86_64::instructions::interrupts::int3();
+
     #[cfg(test)]
     test_main();
 

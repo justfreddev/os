@@ -24,7 +24,6 @@ pub unsafe fn outb(port: u16, value: u8) {
     }
 }
 
-#[allow(dead_code)]
 pub unsafe fn outl(port: u16, value: u32) {
     unsafe {
         asm!(
@@ -34,4 +33,14 @@ pub unsafe fn outl(port: u16, value: u32) {
             options(nomem, nostack, preserves_flags)
         );
     }
+}
+
+pub fn read_cs() -> u16 {
+    let cs: u16;
+    unsafe {
+        asm!(
+            "mov {0:x}, cs", out(reg) cs, options(nomem, nostack, preserves_flags)
+        );
+    }
+    cs
 }
