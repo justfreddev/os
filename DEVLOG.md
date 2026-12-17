@@ -23,6 +23,10 @@ Session 5:
 - Learnt that the CPU keeps reading the IDT after it's initially loaded with `lidt` so I made `load` takes `&'static self` so the table lives forever
 
 Session 6:
-- Learnt about traps vs faults after I made the CPU just continue again after a page fault
+- Learnt about traps vs faults after I made the CPU just continue again after a divide error
 - Gave the IDT named fields for the 32 CPU exceptions and then a table for 224 other interrupts
 - Also essentially prepared the code for the next blogpost on double faults
+
+Session 7:
+- Handled double faults so a kernel stack overflow no longer triple faults and reboots
+- Added the Global Descriptor Table and Task State Segment structs from the `x86_64` crate

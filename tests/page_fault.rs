@@ -5,7 +5,6 @@
 #![test_runner(test_runner)]
 #![reexport_test_harness_main = "test_main"]
 
-use os::test_runner;
 use core::panic::PanicInfo;
 use os::{ QemuExitCode, exit_qemu, serial_print, serial_println };
 

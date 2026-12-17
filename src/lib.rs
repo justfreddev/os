@@ -7,6 +7,7 @@
 
 #![feature(abi_x86_interrupt)]
 
+pub mod gdt;
 pub mod idt;
 pub mod interrupts;
 pub mod port;
@@ -60,6 +61,7 @@ pub fn test_panic_handler(info: &PanicInfo) -> ! {
 }
 
 pub fn init() {
+    gdt::init_gdt();
     interrupts::init_idt();
 }
 

@@ -62,6 +62,12 @@ impl<F> InterruptEntry64<F> {
         self.type_attributes = PRESENT | INTERRUPT_GATE;
         self
     }
+
+    pub unsafe fn set_stack_index(&mut self, stack_index: u16) -> &mut Self {
+        assert!(stack_index < 7, "IST index must be between 0 and 6");
+        self.ist = (stack_index + 1) as u8;
+        self
+    }
 }
 
 impl InterruptEntry64<HandlerFunc> {
@@ -73,6 +79,13 @@ impl InterruptEntry64<HandlerFunc> {
 
 impl InterruptEntry64<HandlerFuncWithErrCode> {
     pub fn set_handler(&mut self, handler: HandlerFuncWithErrCode) -> &mut Self {
+        let addr = handler as usize as u64;
+        self.set_handler_addr(addr)
+    }
+}
+
+impl InterruptEntry64<DivergingHandlerFuncWithErrCode> {
+    pub fn set_handler(&mut self, handler: DivergingHandlerFuncWithErrCode) -> &mut Self {
         let addr = handler as usize as u64;
         self.set_handler_addr(addr)
     }

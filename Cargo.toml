@@ -22,6 +22,26 @@ bench = false
 name = "should_panic"
 harness = false
 
+[[test]]
+name = "general_protection_fault"
+harness = false
+
+[[test]]
+name = "divide_error"
+harness = false
+
+[[test]]
+name = "invalid_opcode"
+harness = false
+
+[[test]]
+name = "page_fault"
+harness = false
+
+[[test]]
+name = "stack_overflow"
+harness = false
+
 [package.metadata.bootimage]
 run-args = ["-serial", "stdio"]
 test-args = [
