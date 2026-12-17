@@ -6,7 +6,7 @@
 #![reexport_test_harness_main = "test_main"]
 
 use core::panic::PanicInfo;
-use os::{ serial_println, println };
+use os::{ instructions::hlt_loop, println, serial_println };
 
 #[unsafe(no_mangle)]
 pub extern "C" fn _start() -> ! {
@@ -21,8 +21,7 @@ pub extern "C" fn _start() -> ! {
     #[cfg(test)]
     test_main();
 
-    loop {
-    }
+    hlt_loop()
 }
 
 #[cfg(not(test))]
@@ -30,8 +29,7 @@ pub extern "C" fn _start() -> ! {
 fn panic(info: &PanicInfo) -> ! {
     println!("{}", info);
     serial_println!("{}", info);
-    loop {
-    }
+    hlt_loop()
 }
 
 #[cfg(test)]

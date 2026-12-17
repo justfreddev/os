@@ -2,7 +2,7 @@ use core::arch::asm;
 use core::marker::PhantomData;
 use core::mem;
 
-use crate::port::read_cs;
+use crate::instructions::read_cs;
 
 // Size checks because the CPU is picky and needs exact sizes
 const _: () = assert!(mem::size_of::<InterruptEntry64<HandlerFunc>>() == 16);

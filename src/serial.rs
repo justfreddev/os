@@ -4,7 +4,7 @@ use core::fmt::Write;
 use lazy_static::lazy_static;
 use spin::Mutex;
 
-use crate::port::{ inb, outb };
+use crate::{ interrupts, port::{ inb, outb } };
 
 const DATA: u16 = 0; // send/receive a byte (DLAB off)
 const INTERRUPT_ENABLE: u16 = 1; // which events cause interrupts (DLAB off)
@@ -97,7 +97,9 @@ lazy_static! {
 
 #[doc(hidden)]
 pub fn _print(args: fmt::Arguments) {
-    SERIAL1.lock().write_fmt(args).unwrap();
+    interrupts::without_interrupts(|| {
+        SERIAL1.lock().write_fmt(args).unwrap();
+    });
 }
 
 #[macro_export]

@@ -30,3 +30,11 @@ Session 6:
 Session 7:
 - Handled double faults so a kernel stack overflow no longer triple faults and reboots
 - Added the Global Descriptor Table and Task State Segment structs from the `x86_64` crate
+
+Session 8:
+- Wrote my own driver for the 8259 PIC (the interrupt controller) instead of using the pic8259 crate
+- Added timer and keyboard interrupt handlers, so the timer prints dots and typed keys echo to the screen
+- Manually wrote a bunch of asm! wrappers rather than using the `x86_64` crate wrappers
+- Learnt about the order of instructions in which the PIC is initialised
+- Learnt that each handler needs to send an "end of interrupt" message to the PIC, and that the keyboard won't send another interrupt until its scancode has been read from port 0x60
+- Fixed a deadlock where the timer interrupted code holding the print lock so now printing disables interrupts while the lock is held, then restors the previous state rather than always re-enabling

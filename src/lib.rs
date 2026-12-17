@@ -9,13 +9,15 @@
 
 pub mod gdt;
 pub mod idt;
+pub mod instructions;
 pub mod interrupts;
+pub mod pic;
 pub mod port;
 pub mod serial;
 pub mod vga_buffer;
 
 use core::panic::PanicInfo;
-use crate::port::outl;
+use crate::{ instructions::{enable, hlt_loop}, port::outl };
 
 const QEMU_EXIT_PORT: u16 = 0xf4; // must match iobase in Cargo.toml
 
@@ -56,22 +58,26 @@ pub fn test_panic_handler(info: &PanicInfo) -> ! {
     serial_println!("[failed]\n");
     serial_println!("Error: {}\n", info);
     exit_qemu(QemuExitCode::Failed);
-    loop {
-    }
+    hlt_loop()
 }
 
 pub fn init() {
     gdt::init_gdt();
     interrupts::init_idt();
+    unsafe {
+        pic::PICS.lock().init();
+        enable();
+    }
 }
 
 #[cfg(test)]
 #[unsafe(no_mangle)]
 pub extern "C" fn _start() -> ! {
+    use crate::instructions::hlt_loop;
+
     init();
     test_main();
-    loop {
-    }
+    hlt_loop()
 }
 
 #[cfg(test)]
